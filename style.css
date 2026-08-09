@@ -783,11 +783,11 @@ p { text-wrap: pretty; }
   border-radius: 50%;
   transition: background var(--t-fast) var(--ease);
 }
-.hamburger:hover { background: var(--brand-50); }
 .hamburger span {
   display: block;
-  width: 21px; height: 2.5px;
-  margin: 2.5px auto;
+  width: 18px;
+  height: 2px;
+  margin: 3px auto;
   border-radius: var(--r-pill);
   background: var(--text);
   transition: transform var(--t) var(--ease), opacity var(--t-fast) var(--ease);
