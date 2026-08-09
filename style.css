@@ -785,13 +785,11 @@ p { text-wrap: pretty; }
 }
 .hamburger span {
   display: block;
-  width: 18px;
-  height: 2px;
-  margin: 3px auto;
+  width: 21px; height: 2.5px;
+  margin: 2.5px auto;
   border-radius: var(--r-pill);
   background: var(--text);
   transition: transform var(--t) var(--ease), opacity var(--t-fast) var(--ease);
-}
 .hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .hamburger.is-open span:nth-child(2) { opacity: 0; }
 .hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
