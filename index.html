@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FF6B35" />
+  <meta name="description" content="FreshBite — order fresh, hand-crafted meals from the best kitchens near you. Hot food, honest prices and delivery in under 30 minutes." />
+  <title>FreshBite — Fresh Food, Delivered Fast</title>
+
+  <!-- Favicon kept inline so the project stays at exactly three files -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF6B35'/%3E%3Cpath d='M10 9v6a3 3 0 0 0 3 3v6M13 9v5M22 9c-1.7 1.2-2.5 3-2.5 5.5S20.3 18 21.5 18v6' stroke='%23fff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#hero">Skip to main content</a>
+
+  <!-- ==========================================================
+       ANNOUNCEMENT BAR
+  =========================================================== -->
+  <div class="topbar" id="topbar">
+    <div class="container topbar__inner">
+      <p class="topbar__text">
+        <span class="topbar__pill">NEW</span>
+        <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+        Free delivery on your first three orders — use code
+        <button class="topbar__code" type="button" data-copy="FRESH50">FRESH50</button>
+      </p>
+      <button class="topbar__close" type="button" id="topbarClose" aria-label="Dismiss announcement">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       PREMIUM STICKY NAVBAR
+  =========================================================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+
+      <a class="brand" href="#hero" aria-label="FreshBite home">
+        <span class="brand__mark brand__mark--fresh" aria-hidden="true">
+          <svg class="brand__icon" viewBox="0 0 24 24" focusable="false">
+            <rect x="4.5" y="2.2" width="1.4" height="5.6" rx=".7" />
+            <rect x="6.6" y="2.2" width="1.4" height="5.6" rx=".7" />
+            <rect x="8.7" y="2.2" width="1.4" height="5.6" rx=".7" />
+            <path d="M4.3 7.2h6c0 1.7-.8 3-2 3.4v10.2a1.1 1.1 0 0 1-2.2 0V10.6c-1.2-.4-2-1.7-2-3.4Z" />
+            <ellipse cx="17.2" cy="6.6" rx="2.9" ry="4.4" />
+            <rect x="16.1" y="9.9" width="2.2" height="11.9" rx="1.1" />
+          </svg>
+        </span>
+        <span class="brand__text">Fresh<span>Bite</span></span>
+      </a>
+
+      <button class="locpick" type="button" id="locationBtn">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <span class="locpick__body">
+          <span class="locpick__label">Deliver to</span>
+          <span class="locpick__value">Koramangala, BLR</span>
+        </span>
+        <i class="fa-solid fa-chevron-down locpick__caret" aria-hidden="true"></i>
+      </button>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <ul class="nav__list">
+          <li><a class="nav__link is-active" href="#hero" data-nav="hero">Home</a></li>
+          <li><a class="nav__link" href="#categories" data-nav="categories">Categories</a></li>
+          <li><a class="nav__link" href="#restaurants" data-nav="restaurants">Restaurants</a></li>
+          <li><a class="nav__link" href="#dishes" data-nav="dishes">Dishes</a></li>
+          <li><a class="nav__link" href="#offers" data-nav="offers">Offers</a></li>
+          <li><a class="nav__link" href="#app" data-nav="app">App</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" type="button" id="searchToggle" aria-label="Search FreshBite"
+                aria-expanded="false" aria-controls="headerSearch" title="Search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+
+        <button class="icon-btn" type="button" id="cartBtn" aria-label="View cart" title="Cart">
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+          <span class="sr-only" id="cartCountLabel">0 items in cart</span>
+        </button>
+
+        <button class="btn btn--primary btn--sm header__login" type="button" id="loginBtn"
+                aria-haspopup="dialog">
+          <i class="fa-regular fa-user" aria-hidden="true" id="loginBtnIcon"></i>
+          <span id="loginBtnLabel">Login</span>
+        </button>
+
+        <button class="hamburger" type="button" id="menuToggle" aria-label="Open menu"
+                aria-expanded="false" aria-controls="mobileMenu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable header search -->
+    <div class="header-search" id="headerSearch" hidden>
+      <form class="container header-search__form" id="headerSearchForm" role="search" autocomplete="off">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <label class="sr-only" for="headerSearchInput">Search dishes or restaurants</label>
+        <input type="search" id="headerSearchInput" placeholder="Search biryani, pizza, sushi, cafés…" />
+        <button class="btn btn--primary btn--sm" type="submit">Search</button>
+      </form>
+    </div>
+
+    <span class="header__progress" id="scrollProgress" aria-hidden="true"></span>
+  </header>
+
+  <!-- Mobile slide-in menu -->
+  <aside class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-menu__head">
+      <a class="brand brand--sm" href="#hero">
+        <span class="brand__mark brand__mark--fresh" aria-hidden="true">
+          <svg class="brand__icon" viewBox="0 0 24 24" focusable="false">
+            <rect x="4.5" y="2.2" width="1.4" height="5.6" rx=".7" />
+            <rect x="6.6" y="2.2" width="1.4" height="5.6" rx=".7" />
+            <rect x="8.7" y="2.2" width="1.4" height="5.6" rx=".7" />
+            <path d="M4.3 7.2h6c0 1.7-.8 3-2 3.4v10.2a1.1 1.1 0 0 1-2.2 0V10.6c-1.2-.4-2-1.7-2-3.4Z" />
+            <ellipse cx="17.2" cy="6.6" rx="2.9" ry="4.4" />
+            <rect x="16.1" y="9.9" width="2.2" height="11.9" rx="1.1" />
+          </svg>
+        </span>
+        <span class="brand__text">Fresh<span>Bite</span></span>
+      </a>
+      <button class="icon-btn" type="button" id="menuClose" aria-label="Close menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-menu__nav" aria-label="Mobile primary navigation">
+      <a class="is-active" href="#hero" data-nav="hero"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
+      <a href="#categories" data-nav="categories"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Categories</a>
+      <a href="#restaurants" data-nav="restaurants"><i class="fa-solid fa-shop" aria-hidden="true"></i> Restaurants</a>
+      <a href="#dishes" data-nav="dishes"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Dishes</a>
+      <a href="#offers" data-nav="offers"><i class="fa-solid fa-tags" aria-hidden="true"></i> Offers</a>
+      <a href="#app" data-nav="app"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> App</a>
+    </nav>
+
+    <div class="mobile-menu__foot">
+      <button class="btn btn--primary btn--block" type="button" id="mobileLogin">
+        <i class="fa-regular fa-user" aria-hidden="true" id="mobileLoginIcon"></i>
+        <span id="mobileLoginLabel">Login</span>
+      </button>
+      <p class="mobile-menu__note">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        Delivering to <strong>Koramangala, BLR</strong>
+      </p>
+    </div>
+  </aside>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <main>
+    <!-- ==========================================================
+         HERO
+    =========================================================== -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <span class="hero__bg" aria-hidden="true"></span>
+      <span class="hero__blob hero__blob--1" aria-hidden="true"></span>
+      <span class="hero__blob hero__blob--2" aria-hidden="true"></span>
+      <span class="hero__dots" aria-hidden="true"></span>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="hero__badge reveal">
+            <span class="hero__ping" aria-hidden="true"></span>
+            Live in <strong>Bengaluru</strong> · average delivery 26 min
+          </p>
+
+          <h1 class="hero__title reveal" id="heroTitle">
+            Great food,<br />
+            <span class="text-grad">delivered</span> while it&rsquo;s hot.
+          </h1>
+
+          <p class="hero__lead reveal">
+            Hand-picked kitchens, chef-made plates and couriers who actually hurry.
+            Order in a couple of taps and eat in under 30 minutes.
+          </p>
+
+          <form class="hero-search reveal" id="heroSearchForm" role="search" autocomplete="off">
+            <div class="hero-search__field hero-search__field--loc">
+              <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+              <label class="sr-only" for="heroLocation">Delivery location</label>
+              <input type="text" id="heroLocation" value="Koramangala, BLR" placeholder="Your location" />
+            </div>
+            <span class="hero-search__divider" aria-hidden="true"></span>
+            <div class="hero-search__field hero-search__field--query">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <label class="sr-only" for="heroQuery">Search for food</label>
+              <input type="search" id="heroQuery" placeholder="What are you craving today?" />
+            </div>
+            <button class="btn btn--primary hero-search__btn" type="submit">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span>Find Food</span>
+            </button>
+          </form>
+
+          <div class="hero__cta reveal">
+            <a class="btn btn--primary btn--lg" href="#dishes">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i> Order Now
+            </a>
+            <a class="btn btn--outline btn--lg" href="#categories">
+              <i class="fa-solid fa-utensils" aria-hidden="true"></i> Explore Menu
+            </a>
+          </div>
+
+          <div class="hero__chips reveal">
+            <span class="hero__chips-label"><i class="fa-solid fa-fire" aria-hidden="true"></i> Trending</span>
+            <button class="chip chip--sm" type="button" data-tag="Biryani">Biryani</button>
+            <button class="chip chip--sm" type="button" data-tag="Pizza">Pizza</button>
+            <button class="chip chip--sm" type="button" data-tag="Burger">Burger</button>
+            <button class="chip chip--sm" type="button" data-tag="Coffee">Coffee</button>
+            <button class="chip chip--sm" type="button" data-tag="Desserts">Desserts</button>
+          </div>
+
+          <ul class="hero__stats reveal">
+            <li><strong data-count="240" data-suffix="+">0</strong><span>Partner kitchens</span></li>
+            <li><strong data-count="86" data-suffix="K+">0</strong><span>Orders delivered</span></li>
+            <li><strong data-count="4.8" data-decimals="1">0</strong><span>Average rating</span></li>
+          </ul>
+        </div>
+
+        <!-- Hero visual: banner + floating food cards -->
+        <div class="hero__visual">
+          <span class="hero__ring" aria-hidden="true"></span>
+
+          <figure class="hero__banner">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+                 alt="A freshly plated dinner served on a rustic table" width="900" height="1100"
+                 fetchpriority="high" decoding="async" />
+            <figcaption class="hero__banner-tag">
+              <i class="fa-solid fa-utensils" aria-hidden="true"></i> Kitchen fresh, every order
+            </figcaption>
+          </figure>
+
+          <figure class="float-card float-card--rating">
+            <span class="float-card__ico float-card__ico--amber" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+            <figcaption>
+              <strong>4.8 / 5.0</strong>
+              <span>18,420 reviews</span>
+            </figcaption>
+          </figure>
+
+          <figure class="float-card float-card--delivery">
+            <span class="float-card__ico float-card__ico--green" aria-hidden="true"><i class="fa-solid fa-motorcycle"></i></span>
+            <figcaption>
+              <strong>Out for delivery</strong>
+              <span>Arriving in 12 min</span>
+            </figcaption>
+          </figure>
+
+          <figure class="float-card float-card--food float-card--food-1">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=200&q=80"
+                 alt="Wood-fired margherita pizza" width="200" height="200" loading="lazy" />
+            <figcaption>
+              <strong>Margherita</strong>
+              <span>&#8377;249 · 20 min</span>
+            </figcaption>
+          </figure>
+
+          <figure class="float-card float-card--food float-card--food-2">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80"
+                 alt="Double cheese smash burger" width="200" height="200" loading="lazy" />
+            <figcaption>
+              <strong>Smash Burger</strong>
+              <span>&#8377;199 · 18 min</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Trust marquee (filled by script.js) -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marqueeTrack"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         CATEGORIES
+    =========================================================== -->
+    <section class="section" id="categories" aria-labelledby="categoriesTitle">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__headings">
+            <p class="eyebrow">Browse by craving</p>
+            <h2 class="section__title" id="categoriesTitle">What are you in the mood for?</h2>
+            <p class="section__sub">Eight of the most-ordered categories in your neighbourhood, refreshed daily.</p>
+          </div>
+          <div class="section__nav">
+            <button class="icon-btn icon-btn--outline" type="button" data-rail-prev="categoryRail" aria-label="Scroll categories left">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="icon-btn icon-btn--outline" type="button" data-rail-next="categoryRail" aria-label="Scroll categories right">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </header>
+
+        <ul class="rail" id="categoryRail"></ul>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         FEATURED RESTAURANTS
+    =========================================================== -->
+    <section class="section section--tint" id="restaurants" aria-labelledby="restaurantsTitle">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__headings">
+            <p class="eyebrow">Top rated near you</p>
+            <h2 class="section__title" id="restaurantsTitle">Featured restaurants</h2>
+            <p class="section__sub">Kitchens with the fastest handoffs and the happiest reviews this week.</p>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="#dishes">
+            Explore dishes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </header>
+
+        <!-- Restaurant filters: cuisine, rating and price -->
+        <div class="restfilters">
+          <div class="restfilter">
+            <label class="restfilter__label" for="restCuisine">
+              <i class="fa-solid fa-utensils" aria-hidden="true"></i> Cuisine
+            </label>
+            <div class="sortbox">
+              <select id="restCuisine">
+                <option value="all">All cuisines</option>
+              </select>
+              <i class="fa-solid fa-chevron-down sortbox__caret" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="restfilter">
+            <label class="restfilter__label" for="restRating">
+              <i class="fa-solid fa-star" aria-hidden="true"></i> Rating
+            </label>
+            <div class="sortbox">
+              <select id="restRating">
+                <option value="all">Any rating</option>
+                <option value="4.8">4.8 &amp; above</option>
+                <option value="4.7">4.7 &amp; above</option>
+                <option value="4.5">4.5 &amp; above</option>
+                <option value="4">4.0 &amp; above</option>
+              </select>
+              <i class="fa-solid fa-chevron-down sortbox__caret" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="restfilter">
+            <label class="restfilter__label" for="restPrice">
+              <i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> Price for two
+            </label>
+            <div class="sortbox">
+              <select id="restPrice">
+                <option value="all">Any price</option>
+                <option value="budget">&#8377; Budget — under &#8377;350</option>
+                <option value="mid">&#8377;&#8377; Mid-range — &#8377;350&ndash;500</option>
+                <option value="premium">&#8377;&#8377;&#8377; Premium — above &#8377;500</option>
+              </select>
+              <i class="fa-solid fa-chevron-down sortbox__caret" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="restfilter restfilter--reset">
+            <span class="restfilter__count" id="restCount" role="status">6 restaurants</span>
+            <button class="btn btn--outline btn--sm" type="button" id="restReset">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid--cards" id="restaurantGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         FEATURED DISHES
+    =========================================================== -->
+    <section class="section" id="dishes" aria-labelledby="dishesTitle">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__headings">
+            <p class="eyebrow">Chef&rsquo;s picks</p>
+            <h2 class="section__title" id="dishesTitle">Featured dishes</h2>
+            <p class="section__sub">The plates our regulars keep reordering, updated every single day.</p>
+          </div>
+        </header>
+
+        <!-- Menu toolbar: live search + sorting -->
+        <div class="menubar">
+          <form class="menubar__search" id="dishSearchForm" role="search" autocomplete="off">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <label class="sr-only" for="dishSearch">Search dishes, kitchens or categories</label>
+            <input type="search" id="dishSearch" placeholder="Search dishes, kitchens or categories…" />
+          </form>
+
+          <div class="menubar__side">
+            <span class="menubar__count" id="dishCount" role="status">36 dishes</span>
+            <div class="sortbox">
+              <i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i>
+              <label class="sr-only" for="dishSort">Sort dishes</label>
+              <select id="dishSort">
+                <option value="popular">Recommended</option>
+                <option value="rating">Rating: High to Low</option>
+                <option value="priceLow">Price: Low to High</option>
+                <option value="priceHigh">Price: High to Low</option>
+                <option value="fastest">Delivery: Fastest First</option>
+              </select>
+              <i class="fa-solid fa-chevron-down sortbox__caret" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category chips (rendered by script.js) -->
+        <div class="filters filters--cats" id="dishCategories" role="tablist" aria-label="Filter dishes by category"></div>
+
+        <div class="filters" id="dishFilters" role="tablist" aria-label="Filter dishes">
+          <button class="chip is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+            <i class="fa-solid fa-utensils" aria-hidden="true"></i> All
+          </button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-filter="veg">
+            <i class="fa-solid fa-leaf" aria-hidden="true"></i> Pure Veg
+          </button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-filter="nonveg">
+            <i class="fa-solid fa-drumstick-bite" aria-hidden="true"></i> Non-Veg
+          </button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-filter="bestseller">
+            <i class="fa-solid fa-crown" aria-hidden="true"></i> Bestsellers
+          </button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-filter="dessert">
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet Tooth
+          </button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-filter="glutenfree">
+            <i class="fa-solid fa-wheat-awn-circle-exclamation" aria-hidden="true"></i> Gluten-Free
+          </button>
+        </div>
+
+        <div class="grid grid--cards" id="dishGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         CHECKOUT (single-page section, revealed by Buy Now)
+    =========================================================== -->
+    <section class="section section--tint checkout" id="checkout" aria-labelledby="checkoutTitle" hidden>
+      <div class="container">
+        <header class="section__head">
+          <div class="section__headings">
+            <p class="eyebrow">Almost there</p>
+            <h2 class="section__title" id="checkoutTitle">Checkout</h2>
+            <p class="section__sub">Review your order, pick a delivery speed and place it — no card needed, this is a demo.</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" data-cart-close data-goto="#dishes">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to menu
+          </button>
+        </header>
+
+        <!-- Order confirmation — filled in by script.js after Place Order -->
+        <div class="ordersuccess" id="orderSuccess" role="status" hidden>
+          <span class="ordersuccess__tick" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+          <div class="ordersuccess__body">
+            <p class="eyebrow">Order confirmed</p>
+            <h3 class="ordersuccess__title">Thanks, <span id="osName">friend</span>! Your food is on its way.</h3>
+            <p class="ordersuccess__sub">
+              Order <strong id="osId">—</strong> &middot; placed <span id="osTime">just now</span>
+            </p>
+            <dl class="ordersuccess__meta">
+              <div><dt>Items</dt><dd id="osItems">0</dd></div>
+              <div><dt>Total paid</dt><dd id="osTotal">&#8377;0</dd></div>
+              <div><dt>Arriving in</dt><dd id="osEta">—</dd></div>
+              <div><dt>Delivering to</dt><dd id="osAddress">—</dd></div>
+            </dl>
+            <div class="ordersuccess__actions">
+              <button class="btn btn--primary btn--sm" type="button" data-account-open="orders">
+                <i class="fa-solid fa-receipt" aria-hidden="true"></i> View order history
+              </button>
+              <button class="btn btn--ghost btn--sm" type="button" data-cart-close data-goto="#dishes">
+                <i class="fa-solid fa-utensils" aria-hidden="true"></i> Order something else
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout__grid">
+          <!-- Left: details -->
+          <div class="checkout__main">
+            <section class="copanel" aria-labelledby="coAddrTitle">
+              <h3 class="copanel__title" id="coAddrTitle">
+                <span class="copanel__step" aria-hidden="true">1</span> Delivery address
+              </h3>
+              <div class="cofields">
+                <div class="cofield">
+                  <label for="coName">Full name</label>
+                  <input class="input" type="text" id="coName" value="Priya Sharma" autocomplete="name" />
+                </div>
+                <div class="cofield">
+                  <label for="coPhone">Phone number</label>
+                  <input class="input" type="tel" id="coPhone" value="+91 98450 12345" autocomplete="tel" />
+                </div>
+                <div class="cofield cofield--wide">
+                  <label for="coAddress">Street address</label>
+                  <input class="input" type="text" id="coAddress" value="24 Ember Street, Koramangala" autocomplete="street-address" />
+                </div>
+                <div class="cofield">
+                  <label for="coCity">City</label>
+                  <input class="input" type="text" id="coCity" value="Bengaluru" autocomplete="address-level2" />
+                </div>
+                <div class="cofield">
+                  <label for="coPin">PIN code</label>
+                  <input class="input" type="text" id="coPin" value="560034" inputmode="numeric" autocomplete="postal-code" />
+                </div>
+              </div>
+            </section>
+
+            <section class="copanel" aria-labelledby="coSpeedTitle">
+              <h3 class="copanel__title" id="coSpeedTitle">
+                <span class="copanel__step" aria-hidden="true">2</span> Delivery time
+              </h3>
+              <div class="optionset" id="coSpeed" role="radiogroup" aria-labelledby="coSpeedTitle">
+                <label class="option">
+                  <input type="radio" name="coSpeed" value="standard" checked />
+                  <span class="option__box">
+                    <span class="option__ico"><i class="fa-solid fa-motorcycle" aria-hidden="true"></i></span>
+                    <span class="option__body">
+                      <strong>Standard</strong>
+                      <small>Arrives at the kitchen's usual pace</small>
+                    </span>
+                    <span class="option__tag">Free</span>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="coSpeed" value="express" />
+                  <span class="option__box">
+                    <span class="option__ico"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+                    <span class="option__body">
+                      <strong>Express</strong>
+                      <small>Priority rider, roughly 8 minutes sooner</small>
+                    </span>
+                    <span class="option__tag">&#8377;49</span>
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <section class="copanel" aria-labelledby="coPayTitle">
+              <h3 class="copanel__title" id="coPayTitle">
+                <span class="copanel__step" aria-hidden="true">3</span> Payment method
+              </h3>
+              <div class="optionset optionset--pay" role="radiogroup" aria-labelledby="coPayTitle">
+                <label class="option">
+                  <input type="radio" name="coPay" value="upi" checked />
+                  <span class="option__box">
+                    <span class="option__ico"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+                    <span class="option__body"><strong>UPI</strong><small>Pay on delivery confirmation</small></span>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="coPay" value="card" />
+                  <span class="option__box">
+                    <span class="option__ico"><i class="fa-regular fa-credit-card" aria-hidden="true"></i></span>
+                    <span class="option__body"><strong>Card</strong><small>Visa, Mastercard or RuPay</small></span>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="coPay" value="cod" />
+                  <span class="option__box">
+                    <span class="option__ico"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i></span>
+                    <span class="option__body"><strong>Cash</strong><small>Pay the rider at your door</small></span>
+                  </span>
+                </label>
+              </div>
+              <p class="copanel__note">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                Demo checkout — no payment is taken and no card details are stored.
+              </p>
+            </section>
+          </div>
+
+          <!-- Right: order summary -->
+          <aside class="checkout__aside" aria-labelledby="coSummaryTitle">
+            <div class="cosummary">
+              <div class="cosummary__head">
+                <h3 id="coSummaryTitle">Order summary</h3>
+                <span class="cosummary__count" id="coCount">0 items</span>
+              </div>
+
+              <ul class="cosummary__items" id="checkoutItems"></ul>
+
+              <dl class="totals">
+                <div class="totals__row">
+                  <dt>Subtotal</dt>
+                  <dd id="coSubtotal">&#8377;0</dd>
+                </div>
+                <div class="totals__row">
+                  <dt>Delivery fee</dt>
+                  <dd id="coDelivery">FREE</dd>
+                </div>
+                <div class="totals__row">
+                  <dt>Taxes &amp; charges</dt>
+                  <dd id="coTaxes">&#8377;0</dd>
+                </div>
+                <div class="totals__row totals__row--eta">
+                  <dt>Estimated arrival</dt>
+                  <dd id="coEta">&mdash;</dd>
+                </div>
+                <div class="totals__row totals__row--grand">
+                  <dt>Total</dt>
+                  <dd id="coTotal">&#8377;0</dd>
+                </div>
+              </dl>
+
+              <button class="btn btn--primary btn--block btn--lg" type="button" id="placeOrder" disabled>
+                <i class="fa-solid fa-lock" aria-hidden="true"></i> Place Order
+              </button>
+              <button class="btn btn--ghost btn--block btn--sm" type="button" data-cart-close data-goto="#dishes">
+                Add more items
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MY ACCOUNT (revealed once signed in)
+    =========================================================== -->
+    <section class="section account" id="account" aria-labelledby="accountTitle" hidden>
+      <div class="container">
+        <header class="section__head">
+          <div class="section__headings">
+            <p class="eyebrow">Your FreshBite</p>
+            <h2 class="section__title" id="accountTitle">My account</h2>
+            <p class="section__sub">Profile, saved addresses, wishlist and every order you have placed.</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" id="logoutBtn">
+            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Log out
+          </button>
+        </header>
+
+        <div class="account__grid">
+          <!-- Left rail: identity + tabs -->
+          <aside class="account__side">
+            <div class="account__id">
+              <span class="account__avatar" id="accountAvatar" aria-hidden="true">FB</span>
+              <div class="account__idbody">
+                <p class="account__name" id="accountName">Guest</p>
+                <p class="account__email" id="accountEmail">&mdash;</p>
+                <p class="account__since" id="accountSince">Member since &mdash;</p>
+              </div>
+            </div>
+
+            <nav class="account__tabs" id="accountTabs" role="tablist" aria-label="Account sections">
+              <button class="account__tab is-active" type="button" role="tab" aria-selected="true"
+                      id="accTabProfile" aria-controls="panelProfile" data-account-tab="profile">
+                <i class="fa-regular fa-user" aria-hidden="true"></i> <span>Profile</span>
+              </button>
+              <button class="account__tab" type="button" role="tab" aria-selected="false"
+                      id="accTabOrders" aria-controls="panelOrders" data-account-tab="orders">
+                <i class="fa-solid fa-receipt" aria-hidden="true"></i> <span>Order history</span>
+                <span class="account__pill" id="ordersBadge">0</span>
+              </button>
+              <button class="account__tab" type="button" role="tab" aria-selected="false"
+                      id="accTabAddresses" aria-controls="panelAddresses" data-account-tab="addresses">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Saved addresses</span>
+                <span class="account__pill" id="addressBadge">0</span>
+              </button>
+              <button class="account__tab" type="button" role="tab" aria-selected="false"
+                      id="accTabWishlist" aria-controls="panelWishlist" data-account-tab="wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i> <span>Wishlist</span>
+                <span class="account__pill" id="wishlistBadge">0</span>
+              </button>
+            </nav>
+          </aside>
+
+          <!-- Right: panels -->
+          <div class="account__main">
+            <!-- Profile -->
+            <div class="account__panel" id="panelProfile" role="tabpanel" aria-labelledby="accTabProfile" tabindex="0">
+              <ul class="accstats">
+                <li class="accstat">
+                  <span class="accstat__ico" aria-hidden="true"><i class="fa-solid fa-receipt"></i></span>
+                  <strong id="statOrders">0</strong>
+                  <span>Orders placed</span>
+                </li>
+                <li class="accstat">
+                  <span class="accstat__ico" aria-hidden="true"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+                  <strong id="statSpent">&#8377;0</strong>
+                  <span>Total spent</span>
+                </li>
+                <li class="accstat">
+                  <span class="accstat__ico" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+                  <strong id="statSaved">0</strong>
+                  <span>Saved dishes</span>
+                </li>
+              </ul>
+
+              <form class="accform" id="profileForm" novalidate>
+                <h3 class="accform__title">Personal details</h3>
+                <div class="accform__grid">
+                  <div class="cofield">
+                    <label for="profileName">Full name</label>
+                    <input class="input" type="text" id="profileName" autocomplete="name" />
+                    <p class="form__err" id="profileNameErr" role="alert"></p>
+                  </div>
+                  <div class="cofield">
+                    <label for="profilePhone">Phone number</label>
+                    <input class="input" type="tel" id="profilePhone" autocomplete="tel" />
+                    <p class="form__err" id="profilePhoneErr" role="alert"></p>
+                  </div>
+                  <div class="cofield cofield--wide">
+                    <label for="profileEmail">Email address</label>
+                    <input class="input" type="email" id="profileEmail" readonly aria-describedby="profileEmailNote" />
+                    <p class="cofield__note" id="profileEmailNote">Your email is the key to this account, so it cannot be changed here.</p>
+                  </div>
+                </div>
+                <button class="btn btn--primary btn--sm" type="submit">
+                  <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save changes
+                </button>
+              </form>
+            </div>
+
+            <!-- Order history -->
+            <div class="account__panel" id="panelOrders" role="tabpanel" aria-labelledby="accTabOrders" tabindex="0" hidden>
+              <ul class="orders" id="ordersList"></ul>
+            </div>
+
+            <!-- Saved addresses -->
+            <div class="account__panel" id="panelAddresses" role="tabpanel" aria-labelledby="accTabAddresses" tabindex="0" hidden>
+              <form class="accform" id="addressForm" novalidate>
+                <h3 class="accform__title">Add a delivery address</h3>
+                <div class="accform__grid">
+                  <div class="cofield">
+                    <label for="addrLabel">Label</label>
+                    <input class="input" type="text" id="addrLabel" placeholder="Home, Work, Mum&rsquo;s place" />
+                    <p class="form__err" id="addrLabelErr" role="alert"></p>
+                  </div>
+                  <div class="cofield">
+                    <label for="addrPhone">Phone number</label>
+                    <input class="input" type="tel" id="addrPhone" autocomplete="tel" />
+                    <p class="form__err" id="addrPhoneErr" role="alert"></p>
+                  </div>
+                  <div class="cofield cofield--wide">
+                    <label for="addrLine">Street address</label>
+                    <input class="input" type="text" id="addrLine" autocomplete="street-address" />
+                    <p class="form__err" id="addrLineErr" role="alert"></p>
+                  </div>
+                  <div class="cofield">
+                    <label for="addrCity">City</label>
+                    <input class="input" type="text" id="addrCity" autocomplete="address-level2" />
+                    <p class="form__err" id="addrCityErr" role="alert"></p>
+                  </div>
+                  <div class="cofield">
+                    <label for="addrPin">PIN code</label>
+                    <input class="input" type="text" id="addrPin" inputmode="numeric" autocomplete="postal-code" />
+                    <p class="form__err" id="addrPinErr" role="alert"></p>
+                  </div>
+                </div>
+                <button class="btn btn--primary btn--sm" type="submit">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i> Save address
+                </button>
+              </form>
+
+              <ul class="addresses" id="addressList"></ul>
+            </div>
+
+            <!-- Wishlist -->
+            <div class="account__panel" id="panelWishlist" role="tabpanel" aria-labelledby="accTabWishlist" tabindex="0" hidden>
+              <ul class="wishlist" id="wishlistList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         OFFERS
+    =========================================================== -->
+    <section class="section section--tint" id="offers" aria-labelledby="offersTitle">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__headings">
+            <p class="eyebrow">Today&rsquo;s deals</p>
+            <h2 class="section__title" id="offersTitle">Offers &amp; coupons</h2>
+            <p class="section__sub">
+              Tap any code to copy it. Today&rsquo;s deals refresh in
+              <span class="countdown" id="offerCountdown">00:00:00</span>.
+            </p>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="#dishes">
+            Start an order <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </header>
+
+        <div class="grid grid--offers" id="offerGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ABOUT US
+    =========================================================== -->
+    <section class="section" id="why" aria-labelledby="aboutTitle">
+      <div class="container why">
+        <div class="why__visual">
+          <figure class="why__img why__img--main">
+            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80"
+                 alt="A FreshBite courier carrying an insulated delivery bag" width="800" height="1000" loading="lazy" />
+          </figure>
+          <figure class="why__img why__img--sub">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80"
+                 alt="Warm restaurant interior with guests dining" width="600" height="440" loading="lazy" />
+          </figure>
+          <div class="why__stat">
+            <span class="why__stat-ico" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></span>
+            <div>
+              <strong data-count="26" data-suffix=" min">0</strong>
+              <span>Average delivery time</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="why__body">
+          <p class="eyebrow">About FreshBite</p>
+          <h2 class="section__title" id="aboutTitle">Delivering happiness, one meal at a time</h2>
+          <p class="section__sub">
+            Founded in 2020 in Bengaluru, FreshBite started with a simple idea: food should arrive exactly as the chef intended it. 
+            Today we partner with over 240 kitchens, serving 86,000+ happy customers across the city.
+          </p>
+
+          <div class="about-story">
+            <h3><i class="fa-solid fa-book-open" aria-hidden="true"></i> Our Story</h3>
+            <p>
+              FreshBite was born from a frustration shared by food lovers everywhere — cold deliveries, soggy packaging, 
+              and meals that bore no resemblance to what left the kitchen. We set out to fix that with obsessive attention 
+              to the unglamorous details: insulated bags, optimized routing, and kitchen partnerships built on trust.
+            </p>
+          </div>
+
+          <div class="about-team">
+            <h3><i class="fa-solid fa-users" aria-hidden="true"></i> Meet the team</h3>
+            <ul class="team-grid">
+              <li class="team-member reveal">
+                <span class="team-member__avatar" aria-hidden="true"><i class="fa-solid fa-user-tie"></i></span>
+                <strong>Arjun Mehta</strong>
+                <span class="team-member__role">Founder &amp; CEO</span>
+              </li>
+              <li class="team-member reveal">
+                <span class="team-member__avatar" aria-hidden="true"><i class="fa-solid fa-user-gear"></i></span>
+                <strong>Priya Sharma</strong>
+                <span class="team-member__role">Head of Operations</span>
+              </li>
+              <li class="team-member reveal">
+                <span class="team-member__avatar" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
+                <strong>Vikram Singh</strong>
+                <span class="team-member__role">Culinary Partnerships</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="about-awards">
+            <h3><i class="fa-solid fa-trophy" aria-hidden="true"></i> Awards &amp; achievements</h3>
+            <ul class="awards-list">
+              <li><i class="fa-solid fa-award" aria-hidden="true"></i> <strong>Best Food Delivery App 2024</strong> &mdash; Bengaluru Food Awards</li>
+              <li><i class="fa-solid fa-award" aria-hidden="true"></i> <strong>Fastest Growing Startup 2023</strong> &mdash; TechCrunch India</li>
+              <li><i class="fa-solid fa-award" aria-hidden="true"></i> <strong>Customer Choice Award</strong> &mdash; Times Food Guide</li>
+            </ul>
+          </div>
+
+          <ul class="features">
+            <li class="feature reveal">
+              <span class="feature__ico" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+              <div>
+                <h3>Lightning delivery</h3>
+                <p>Smart routing gets most orders to the door in under 30 minutes.</p>
+              </div>
+            </li>
+            <li class="feature reveal">
+              <span class="feature__ico" aria-hidden="true"><i class="fa-solid fa-temperature-arrow-up"></i></span>
+              <div>
+                <h3>Hot on arrival</h3>
+                <p>Sealed, insulated packaging keeps every dish at serving temperature.</p>
+              </div>
+            </li>
+            <li class="feature reveal">
+              <span class="feature__ico" aria-hidden="true"><i class="fa-solid fa-shield-heart"></i></span>
+              <div>
+                <h3>Hygiene verified</h3>
+                <p>Partner kitchens are audited monthly across 42 hygiene checkpoints.</p>
+              </div>
+            </li>
+            <li class="feature reveal">
+              <span class="feature__ico" aria-hidden="true"><i class="fa-solid fa-location-arrow"></i></span>
+              <div>
+                <h3>Live tracking</h3>
+                <p>Follow your meal from wok to doorstep, minute by minute.</p>
+              </div>
+            </li>
+            <li class="feature reveal">
+              <span class="feature__ico" aria-hidden="true"><i class="fa-solid fa-tags"></i></span>
+              <div>
+                <h3>Honest pricing</h3>
+                <p>Menu prices match the restaurant. No surge, no surprise line items.</p>
+              </div>
+            </li>
+            <li class="feature reveal">
+              <span class="feature__ico" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
+              <div>
+                <h3>Humans on support</h3>
+                <p>Real people, 24/7, with an average first reply under 90 seconds.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         STATS BAND
+    =========================================================== -->
+    <section class="statsband" aria-label="FreshBite in numbers">
+      <div class="container statsband__grid">
+        <div class="stat">
+          <i class="fa-solid fa-shop" aria-hidden="true"></i>
+          <strong data-count="240" data-suffix="+">0</strong>
+          <span>Partner kitchens</span>
+        </div>
+        <div class="stat">
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <strong data-count="86" data-suffix="K+">0</strong>
+          <span>Orders delivered</span>
+        </div>
+        <div class="stat">
+          <i class="fa-solid fa-motorcycle" aria-hidden="true"></i>
+          <strong data-count="1200" data-suffix="+">0</strong>
+          <span>Active couriers</span>
+        </div>
+        <div class="stat">
+          <i class="fa-solid fa-face-smile" aria-hidden="true"></i>
+          <strong data-count="98" data-suffix="%">0</strong>
+          <span>Happy customers</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         TESTIMONIALS
+    =========================================================== -->
+    <section class="section" id="testimonials" aria-labelledby="testimonialsTitle">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <div class="section__headings">
+            <p class="eyebrow">Loved by locals</p>
+            <h2 class="section__title" id="testimonialsTitle">What our eaters say</h2>
+            <p class="section__sub">Over 18,000 verified reviews and a 4.8 average across the city.</p>
+          </div>
+        </header>
+
+        <div class="testimonials">
+          <div class="testimonials__viewport">
+            <div class="testimonials__track" id="testimonialTrack"></div>
+          </div>
+          <div class="testimonials__controls">
+            <button class="icon-btn icon-btn--outline" type="button" id="testimonialPrev" aria-label="Previous testimonials">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="dots" id="testimonialDots"></div>
+            <button class="icon-btn icon-btn--outline" type="button" id="testimonialNext" aria-label="Next testimonials">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         APP DOWNLOAD
+    =========================================================== -->
+    <section class="section" id="app" aria-labelledby="appTitle">
+      <div class="container">
+        <div class="appcta">
+          <div class="appcta__copy">
+            <p class="eyebrow eyebrow--onDark">FreshBite mobile</p>
+            <h2 class="appcta__title" id="appTitle">Your favourite kitchens, in your pocket.</h2>
+            <p class="appcta__text">
+              Live order tracking, one-tap reorder, app-only coupons every Friday and a checkout
+              that takes about six seconds.
+            </p>
+
+            <ul class="appcta__list">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Real-time delivery map</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> App-only coupons every week</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Reorder favourites in one tap</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Offline menu browsing</li>
+            </ul>
+
+            <div class="appcta__stores">
+              <button class="storebtn" type="button" data-notify="The FreshBite iOS app lands next month — stay tuned.">
+                <i class="fa-brands fa-apple" aria-hidden="true"></i>
+                <span><small>Download on the</small><strong>App Store</strong></span>
+              </button>
+              <button class="storebtn" type="button" data-notify="The FreshBite Android app lands next month — stay tuned.">
+                <i class="fa-brands fa-google-play" aria-hidden="true"></i>
+                <span><small>Get it on</small><strong>Google Play</strong></span>
+              </button>
+            </div>
+
+            <p class="appcta__rating">
+              <span class="stars" aria-hidden="true">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+              </span>
+              <strong>4.9</strong> from 32,481 app reviews
+            </p>
+          </div>
+
+          <div class="appcta__visual">
+            <div class="phone">
+              <span class="phone__notch" aria-hidden="true"></span>
+              <div class="phone__screen">
+                <div class="phone__head" aria-hidden="true">
+                  <span class="phone__dot"></span>
+                  <span class="phone__bar"></span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80"
+                     alt="Pepperoni pizza in the FreshBite app" width="500" height="320" loading="lazy" />
+                <div class="phone__pills" aria-hidden="true">
+                  <span class="pill pill--success"><i class="fa-solid fa-star"></i> 4.8</span>
+                  <span class="pill"><i class="fa-regular fa-clock"></i> 24 min</span>
+                </div>
+                <div class="phone__row" aria-hidden="true"><span></span></div>
+                <div class="phone__row phone__row--short" aria-hidden="true"><span></span></div>
+                <div class="phone__cta" aria-hidden="true">
+                  <i class="fa-solid fa-motorcycle"></i> Track order · 12 min away
+                </div>
+              </div>
+            </div>
+
+            <div class="qr" aria-hidden="true">
+              <i class="fa-solid fa-qrcode"></i>
+              <span>Scan to<br /><strong>download</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================
+       CONTACT US & FOOTER
+  =========================================================== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <!-- Contact Us Section -->
+      <div class="contact-section">
+        <header class="section__head section__head--center">
+          <div class="section__headings">
+            <p class="eyebrow">Get in touch</p>
+            <h2 class="section__title">Contact us</h2>
+            <p class="section__sub">Questions, feedback, or partnership inquiries? We&rsquo;re here to help.</p>
+          </div>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-card">
+              <span class="contact-card__ico" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+              <h3>Visit us</h3>
+              <p>24 Ember Street, Koramangala<br />Bengaluru, Karnataka 560034</p>
+            </div>
+
+            <div class="contact-card">
+              <span class="contact-card__ico" aria-hidden="true"><i class="fa-regular fa-clock"></i></span>
+              <h3>Opening hours</h3>
+              <p>
+                <strong>Mon &ndash; Fri</strong> &middot; 9:00 AM &ndash; 11:00 PM<br />
+                <strong>Sat &ndash; Sun</strong> &middot; 8:00 AM &ndash; 12:00 AM
+              </p>
+              <p class="contact-card__open">
+                <span class="dot" aria-hidden="true"></span> Ordering is open right now
+              </p>
+            </div>
+
+            <div class="contact-card">
+              <span class="contact-card__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+              <h3>Call us</h3>
+              <p>
+                <a href="tel:+911800123456">+91 1800 123 456</a><br />
+                <small>24/7 human support</small>
+              </p>
+            </div>
+
+            <div class="contact-card">
+              <span class="contact-card__ico" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+              <h3>Email us</h3>
+              <p>
+                <a href="mailto:hello@freshbite.app">hello@freshbite.app</a><br />
+                <small>We reply within 24 hours</small>
+              </p>
+            </div>
+
+            <!-- Lightweight CSS/SVG map representation — no external map API or key -->
+            <figure class="contact-map">
+              <span class="contact-map__grid" aria-hidden="true"></span>
+              <span class="contact-map__road contact-map__road--h" aria-hidden="true"></span>
+              <span class="contact-map__road contact-map__road--v" aria-hidden="true"></span>
+              <span class="contact-map__pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+              <figcaption class="contact-map__label">
+                <strong>FreshBite HQ</strong>
+                <span>Koramangala, Bengaluru 560034</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="contact-form-wrap">
+            <form class="contact-form" id="contactForm" novalidate>
+              <h3 class="contact-form__title">Send us a message</h3>
+              <div class="cofield">
+                <label for="contactName">Your name</label>
+                <input class="input" type="text" id="contactName" placeholder="Priya Sharma" autocomplete="name" />
+                <p class="form__err" id="contactNameErr" role="alert"></p>
+              </div>
+              <div class="cofield">
+                <label for="contactEmail">Email address</label>
+                <input class="input" type="email" id="contactEmail" placeholder="you@example.com" autocomplete="email" />
+                <p class="form__err" id="contactEmailErr" role="alert"></p>
+              </div>
+              <div class="cofield">
+                <label for="contactMessage">Message</label>
+                <textarea class="input input--area" id="contactMessage" rows="5" placeholder="How can we help?"></textarea>
+                <p class="form__err" id="contactMessageErr" role="alert"></p>
+              </div>
+              <button class="btn btn--primary btn--block" type="submit">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send message
+              </button>
+              <p class="contact-form__note">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                Front-end demo — messages are validated in the browser and never sent anywhere.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter Section -->
+      <div class="newsletter">
+        <div class="newsletter__copy">
+          <p class="eyebrow">Stay hungry</p>
+          <h2 class="newsletter__title">Secret menus &amp; weekly deals</h2>
+          <p class="section__sub">One tasty email a week — new kitchens, chef stories and coupons before anyone else.</p>
+        </div>
+        <form class="newsletter__form" id="newsletterForm" novalidate>
+          <div class="field">
+            <i class="fa-regular fa-envelope field__ico" aria-hidden="true"></i>
+            <label class="sr-only" for="newsletterEmail">Email address</label>
+            <input class="input" type="email" id="newsletterEmail" placeholder="you@example.com" required aria-describedby="newsletterMsg" />
+          </div>
+          <button class="btn btn--primary" type="submit">
+            Subscribe <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          </button>
+          <p class="form__msg" id="newsletterMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="brand" href="#hero" aria-label="FreshBite home">
+          <span class="brand__mark brand__mark--fresh" aria-hidden="true">
+            <svg class="brand__icon" viewBox="0 0 24 24" focusable="false">
+              <rect x="4.5" y="2.2" width="1.4" height="5.6" rx=".7" />
+              <rect x="6.6" y="2.2" width="1.4" height="5.6" rx=".7" />
+              <rect x="8.7" y="2.2" width="1.4" height="5.6" rx=".7" />
+              <path d="M4.3 7.2h6c0 1.7-.8 3-2 3.4v10.2a1.1 1.1 0 0 1-2.2 0V10.6c-1.2-.4-2-1.7-2-3.4Z" />
+              <ellipse cx="17.2" cy="6.6" rx="2.9" ry="4.4" />
+              <rect x="16.1" y="9.9" width="2.2" height="11.9" rx="1.1" />
+            </svg>
+          </span>
+          <span class="brand__text">Fresh<span>Bite</span></span>
+        </a>
+        <p>
+          Fresh food from real kitchens, delivered with care — for people who take their meals
+          seriously, and for anyone who is simply very hungry.
+        </p>
+        <div class="socials">
+          <a href="#hero" aria-label="FreshBite on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#hero" aria-label="FreshBite on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="#hero" aria-label="FreshBite on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="#hero" aria-label="FreshBite on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="Company links">
+        <h3>Company</h3>
+        <a href="#why">About us</a>
+        <a href="#contact">Contact us</a>
+        <a href="#restaurants">Our kitchens</a>
+        <a href="#app">FreshBite app</a>
+        <a href="#testimonials">Reviews</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Explore links">
+        <h3>Explore</h3>
+        <a href="#categories">Categories</a>
+        <a href="#restaurants">Restaurants</a>
+        <a href="#dishes">Featured dishes</a>
+        <a href="#offers">Today&rsquo;s offers</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Support links">
+        <h3>Support</h3>
+        <a href="#contact">Help centre</a>
+        <a href="#contact">Partner with us</a>
+        <a href="#contact">Ride with us</a>
+        <a href="#contact">Privacy policy</a>
+      </nav>
+
+      <div class="footer__col">
+        <h3>Get in touch</h3>
+        <a class="footer__phone" href="tel:+911800123456">+91 1800 123 456</a>
+        <a href="mailto:hello@freshbite.app">hello@freshbite.app</a>
+        <p class="footer__note">24 Ember Street, Koramangala,<br />Bengaluru 560034</p>
+        <p class="footer__open"><span class="dot" aria-hidden="true"></span> Ordering is open right now</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer__bottom">
+        <p>&copy; <span id="year">2026</span> FreshBite. Crafted with <i class="fa-solid fa-heart" aria-hidden="true"></i> for a web development internship.</p>
+        <ul class="footer__legal">
+          <li><a href="#contact">Privacy</a></li>
+          <li><a href="#contact">Terms</a></li>
+          <li><a href="#contact">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================
+       CART DRAWER
+  =========================================================== -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <header class="drawer__head">
+      <div>
+        <h2 class="drawer__title"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Your cart</h2>
+        <p class="drawer__sub" id="cartNote"></p>
+      </div>
+      <button class="icon-btn" type="button" id="cartClose" aria-label="Close cart">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <ul class="drawer__list" id="cartList"></ul>
+
+    <footer class="drawer__foot" id="cartFoot" hidden>
+      <dl class="totals">
+        <div class="totals__row">
+          <dt>Subtotal</dt>
+          <dd id="cartSubtotal">&#8377;0</dd>
+        </div>
+        <div class="totals__row">
+          <dt>Delivery fee</dt>
+          <dd id="cartDelivery">FREE</dd>
+        </div>
+        <div class="totals__row totals__row--grand">
+          <dt>Total</dt>
+          <dd id="cartTotal">&#8377;0</dd>
+        </div>
+      </dl>
+
+      <button class="btn btn--primary btn--block btn--lg" type="button" data-checkout-open>
+        <i class="fa-solid fa-bolt" aria-hidden="true"></i> Checkout
+      </button>
+      <button class="btn btn--ghost btn--block btn--sm" type="button" data-cart-close data-goto="#dishes">
+        Continue shopping
+      </button>
+    </footer>
+  </aside>
+
+  <!-- Floating UI -->
+  <button class="scrolltop" type="button" id="toTop" aria-label="Back to top" hidden>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ==========================================================
+       LOGIN / REGISTER MODAL
+  =========================================================== -->
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true" hidden>
+    <div class="modal__panel" role="document">
+      <button class="modal__close" type="button" id="authClose" aria-label="Close sign-in dialog">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <div class="modal__head">
+        <span class="brand__mark brand__mark--fresh" aria-hidden="true">
+          <svg class="brand__icon" viewBox="0 0 24 24" focusable="false">
+            <rect x="4.5" y="2.2" width="1.4" height="5.6" rx=".7" />
+            <rect x="6.6" y="2.2" width="1.4" height="5.6" rx=".7" />
+            <rect x="8.7" y="2.2" width="1.4" height="5.6" rx=".7" />
+            <path d="M4.3 7.2h6c0 1.7-.8 3-2 3.4v10.2a1.1 1.1 0 0 1-2.2 0V10.6c-1.2-.4-2-1.7-2-3.4Z" />
+            <ellipse cx="17.2" cy="6.6" rx="2.9" ry="4.4" />
+            <rect x="16.1" y="9.9" width="2.2" height="11.9" rx="1.1" />
+          </svg>
+        </span>
+        <h2 class="modal__title" id="authTitle">Welcome to FreshBite</h2>
+        <p class="modal__sub" id="authIntro">Sign in to track orders, save addresses and keep your wishlist.</p>
+      </div>
+
+      <div class="authtabs" role="tablist" aria-label="Login or register">
+        <button class="authtab is-active" type="button" role="tab" aria-selected="true"
+                id="authTabLogin" aria-controls="loginForm" data-auth-tab="login">Login</button>
+        <button class="authtab" type="button" role="tab" aria-selected="false"
+                id="authTabRegister" aria-controls="registerForm" data-auth-tab="register">Register</button>
+      </div>
+
+      <!-- Login -->
+      <form class="authform" id="loginForm" role="tabpanel" aria-labelledby="authTabLogin" novalidate>
+        <div class="cofield">
+          <label for="loginEmail">Email address</label>
+          <input class="input" type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+          <p class="form__err" id="loginEmailErr" role="alert"></p>
+        </div>
+        <div class="cofield">
+          <label for="loginPassword">Password</label>
+          <span class="pwwrap">
+            <input class="input" type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password" />
+            <button class="pwtoggle" type="button" data-pw-toggle="loginPassword" aria-label="Show password">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </span>
+          <p class="form__err" id="loginPasswordErr" role="alert"></p>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">
+          <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Log in
+        </button>
+
+        <p class="authform__swap">
+          New to FreshBite?
+          <button class="linkbtn" type="button" data-auth-tab="register">Create an account</button>
+        </p>
+      </form>
+
+      <!-- Register -->
+      <form class="authform" id="registerForm" role="tabpanel" aria-labelledby="authTabRegister" novalidate hidden>
+        <div class="cofield">
+          <label for="regName">Full name</label>
+          <input class="input" type="text" id="regName" placeholder="Priya Sharma" autocomplete="name" />
+          <p class="form__err" id="regNameErr" role="alert"></p>
+        </div>
+        <div class="cofield">
+          <label for="regEmail">Email address</label>
+          <input class="input" type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" />
+          <p class="form__err" id="regEmailErr" role="alert"></p>
+        </div>
+        <div class="cofield">
+          <label for="regPhone">Phone number</label>
+          <input class="input" type="tel" id="regPhone" placeholder="+91 98450 12345" autocomplete="tel" />
+          <p class="form__err" id="regPhoneErr" role="alert"></p>
+        </div>
+        <div class="cofield">
+          <label for="regPassword">Password</label>
+          <span class="pwwrap">
+            <input class="input" type="password" id="regPassword" placeholder="At least 6 characters" autocomplete="new-password" />
+            <button class="pwtoggle" type="button" data-pw-toggle="regPassword" aria-label="Show password">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </span>
+          <p class="form__err" id="regPasswordErr" role="alert"></p>
+        </div>
+        <div class="cofield">
+          <label for="regConfirm">Confirm password</label>
+          <input class="input" type="password" id="regConfirm" placeholder="Repeat your password" autocomplete="new-password" />
+          <p class="form__err" id="regConfirmErr" role="alert"></p>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">
+          <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Create account
+        </button>
+
+        <p class="authform__swap">
+          Already have an account?
+          <button class="linkbtn" type="button" data-auth-tab="login">Log in instead</button>
+        </p>
+      </form>
+
+      <p class="modal__note">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        Demo accounts live only in this browser&rsquo;s localStorage — never use a real password.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       PRODUCT DETAILS MODAL (filled from FOOD_ITEMS by script.js)
+       ================================================================== -->
+  <div class="modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle" aria-hidden="true" hidden>
+    <div class="modal__panel modal__panel--dish" role="document">
+      <button class="modal__close" type="button" data-dish-close aria-label="Close dish details">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="dish-modal" id="dishModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
