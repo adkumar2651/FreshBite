@@ -778,10 +778,11 @@ p { text-wrap: pretty; }
 /* Hamburger */
 .hamburger {
   display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+  place-items: center;
+  /* Keep the three bars as one centred group: without these the auto rows
+     stretch to fill the button, pushing the lines apart and off-centre. */
+  align-content: center;
+  gap: 5px;
   width: 44px; height: 44px;
   border-radius: 50%;
   transition: background var(--t-fast) var(--ease);
@@ -789,14 +790,17 @@ p { text-wrap: pretty; }
 .hamburger:hover { background: var(--brand-50); }
 .hamburger span {
   display: block;
-  width: 22px; height: 2px;
+  width: 20px; height: 2px;
+  margin: 0; /* spacing comes from the grid gap, so the bars stay even */
   border-radius: var(--r-pill);
   background: var(--text);
   transition: transform var(--t) var(--ease), opacity var(--t-fast) var(--ease);
 }
-.hamburger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+
+.hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .hamburger.is-open span:nth-child(2) { opacity: 0; }
-.hamburger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* Expandable header search */
 .header-search {
   border-top: 1px solid var(--border);
@@ -2151,10 +2155,11 @@ p { text-wrap: pretty; }
   .nav,
   .locpick { display: none; }
   .hamburger { display: grid; }
-  .header__inner { justify-content: space-between; }  /* ← ADD THIS */
+  /* .nav (margin-inline:auto) is what right-aligns the actions on desktop,
+     so once it is hidden the actions need to claim the free space instead. */
+  .header__actions { margin-left: auto; }
 
-  .hero { padding-top: ...
-  /* ... rest unchanged ... */
+  .hero { padding-top: var(--sp-10); }
   .hero__inner { grid-template-columns: 1fr; gap: var(--sp-12); padding-bottom: var(--sp-16); }
   .hero__copy { align-items: center; text-align: center; }
   .hero__title br { display: none; }
@@ -2205,9 +2210,18 @@ p { text-wrap: pretty; }
   .topbar__text { font-size: 0.78rem; padding-right: 26px; }
   .topbar__close { right: var(--sp-3); }
 
+  /* Logo + 4 controls have to share a ~290-400px row, so trim the gaps and
+     step the controls down to a 40px touch target instead of 44px. */
+  .header__inner { gap: var(--sp-2); }
+  .header__inner .brand { gap: 8px; }
+  .header__inner .brand__mark { width: 40px; height: 40px; border-radius: 12px; }
+  .header__inner .brand__text { font-size: 1.16rem; }
+
+  .header__actions { gap: 2px; }
+  .header__actions .icon-btn,
+  .header__actions .hamburger { width: 40px; height: 40px; }
   .header__login span { display: none; }
-  .header__login { width: 44px; height: 44px; padding: 0; border-radius: 50%; }  /* ← height: 44px ADD karo */
-  .header__actions { gap: 2px; }  /* ← ADD THIS */
+  .header__login { width: 40px; height: 40px; margin-left: 2px; padding: 0; border-radius: 50%; }
 
   .hero__title { font-size: 2.3rem; }
   .hero__visual { min-height: 380px; }
@@ -2235,6 +2249,15 @@ p { text-wrap: pretty; }
 }
 
 @media (max-width: 400px) {
+  /* One last step down so everything still fits at 320px. */
+  .header__inner .brand { gap: 7px; }
+  .header__inner .brand__mark { width: 38px; height: 38px; }
+  .header__inner .brand__text { font-size: 1.05rem; }
+  .header__actions .icon-btn,
+  .header__actions .hamburger,
+  .header__login { width: 38px; height: 38px; }
+  .header__login { margin-left: 0; }
+
   .cat { width: 124px; }
   .cat__img { width: 74px; height: 74px; }
   .storebtn { flex: 1 1 100%; justify-content: center; }
